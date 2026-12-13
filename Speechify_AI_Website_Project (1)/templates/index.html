@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speechify AI | Speech to Text</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><span class="brand-icon">〰</span> SPEECHIFY <b>AI</b></div><span class="status">● ONLINE</span></header>
+    <section class="hero">
+      <div class="eyebrow">AI-POWERED ACCESSIBILITY TOOL</div>
+      <h1>Speech to Text<br><span>Converter</span></h1>
+      <p>Turn spoken words into clear, editable text. Record live or upload an audio file.</p>
+    </section>
+    <section class="panel">
+      <label for="language">TRANSCRIPTION LANGUAGE</label>
+      <select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select>
+      <div class="tabs"><button class="tab active" id="micTab">🎙 Live microphone</button><button class="tab" id="uploadTab">↑ Upload audio</button></div>
+      <div id="micPane" class="pane">
+        <div class="mic-circle" id="micIcon">🎙</div>
+        <h2 id="recordTitle">Ready to listen?</h2>
+        <p id="recordHint">Allow microphone access when your browser asks.</p>
+        <div class="timer" id="timer">00:00</div>
+        <button class="primary" id="recordBtn">Start recording</button>
+      </div>
+      <div id="uploadPane" class="pane hidden">
+        <div class="upload-box"><div class="upload-symbol">⇧</div><h2>Choose an audio file</h2><p>WAV, MP3, M4A, or WebM · Up to 25 MB</p>
+          <input type="file" id="audioFile" accept="audio/*">
+          <label class="secondary" for="audioFile">Browse files</label><p id="fileName" class="file-name">No file selected</p>
+        </div>
+        <button class="primary" id="uploadBtn" disabled>Convert audio to text</button>
+      </div>
+      <div id="message" class="message" role="status"></div>
+    </section>
+    <section class="panel result-panel">
+      <div class="result-head"><div><label>YOUR TRANSCRIPTION</label><h2>Converted text</h2></div><span class="result-dot">●</span></div>
+      <textarea id="transcript" placeholder="Your converted speech will appear here..." spellcheck="true"></textarea>
+      <div class="actions"><button class="secondary" id="copyBtn">Copy text</button><button class="secondary" id="downloadBtn">Download .txt</button></div>
+    </section>
+    <footer>Class XII Artificial Intelligence · Speech-to-Text Converter<br><small>Audio is sent to Google's speech recognition service for transcription. Do not upload sensitive recordings.</small></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
